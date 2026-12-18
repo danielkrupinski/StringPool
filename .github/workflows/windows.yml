@@ -6,7 +6,7 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [windows-2019, windows-2022]
+        os: [windows-2022, windows-2025]
         platform: [x64, Win32]
         toolset: [ClangCL, MSVC]
         configuration: [Debug, Release]
