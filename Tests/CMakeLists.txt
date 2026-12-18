@@ -15,6 +15,10 @@ FetchContent_MakeAvailable(googletest)
 add_executable(Tests StringBlockTests.cpp StringBlockEditorTests.cpp StringPoolTests.cpp)
 target_link_libraries(Tests gtest Threads::Threads)
 
+if(MINGW)
+  target_compile_options(Tests PRIVATE -Wa,-mbig-obj)
+endif()
+
 get_target_property(LIBRARIES_LIST Tests LINK_LIBRARIES)
 get_target_property(TESTS_INCLUDE_DIRS Tests INCLUDE_DIRECTORIES)
 get_target_property(GTEST_INCLUDE_DIRS gtest INCLUDE_DIRECTORIES)
